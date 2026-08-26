@@ -67,8 +67,8 @@ const structural = [
       </p>
       <div class="swatch-grid swatch-grid--supporting">
         {structural.map(c => (
-          <div class="swatch-card" style="border-color: #E5E7EB;">
-            <div class="swatch-colour swatch-colour--bordered" style={`background: ${c.hex};${c.border ? ` border: 1px solid ${c.border};` : ''}`}></div>
+          <div class="swatch-card" style={`border-color: ${c.border ?? '#E5E7EB'};`}>
+            <div class="swatch-colour swatch-colour--bordered" style={`background: ${c.hex};${c.border ? ` border-bottom-color: ${c.border};` : ''}`}></div>
             <div class="swatch-info">
               <h3 class="swatch-name">{c.name}</h3>
               <div class="swatch-values">
