@@ -24,6 +24,7 @@ Paste this block at the top of your global stylesheet. Reference these variables
   --color-white:         #FFFFFF;
   --color-surface:       #F9FAFB;   /* subtle section/card backgrounds */
   --color-border-light:  #E5E7EB;   /* dividers, non-featured card borders */
+  --color-notification:  #EDFEED;   /* notification/confirmation backgrounds */
 
   /* ── Typography ── */
   --font-family:           'Poppins', system-ui, sans-serif;
@@ -156,6 +157,8 @@ h1, h2, h3, h4, h5, h6 {
 | Dividers | `#E5E7EB` | — | Thin structural lines only |
 | Page background | `#FFFFFF` | — | |
 | Subtle surface | `#F9FAFB` | — | Search results, filter dropdowns |
+| Notification background | `#EDFEED` | — | Success banners, inline alerts, confirmation states |
+| Notification border | `#0AAD0A` | — | 1px solid — always paired with `#EDFEED` |
 
 **Green `#0AAD0A` is an action/hover colour — never a default text or background colour.**
 
@@ -485,3 +488,4 @@ input:focus:not(:focus-visible) {
 | Use `0.2s ease` for all transitions | Use instant state changes or long easing curves |
 | Use CSS variables from the tokens block | Hardcode hex values in component styles |
 | Use `#E5E7EB` for dividers and non-featured borders | Use brand dark `#021300` for all borders — reserve it for featured/card borders |
+| Use `#EDFEED` with a 1px `#0AAD0A` border for notifications | Use `#EDFEED` as a general surface or `#0AAD0A` as a notification fill |

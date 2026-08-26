@@ -11,8 +11,9 @@ const namedPalette = [
 ];
 
 const structural = [
-  { name: 'Surface',      hex: '#F9FAFB', rgb: '249, 250, 251', usage: 'Subtle section backgrounds, search result panels, filter dropdowns.' },
-  { name: 'Border Light', hex: '#E5E7EB', rgb: '229, 231, 235', usage: 'Dividers, structural borders, non-featured card outlines.' },
+  { name: 'Surface',      hex: '#F9FAFB', rgb: '249, 250, 251', border: null, usage: 'Subtle section backgrounds, search result panels, filter dropdowns.' },
+  { name: 'Border Light', hex: '#E5E7EB', rgb: '229, 231, 235', border: null, usage: 'Dividers, structural borders, non-featured card outlines.' },
+  { name: 'Notification Green', hex: '#EDFEED', rgb: '237, 254, 237', border: '#0AAD0A', usage: 'Background for notification and confirmation elements — success banners, inline alerts. Always paired with a 1px #0AAD0A border.' },
 ];
 ---
 
@@ -43,7 +44,7 @@ const structural = [
                 <div class="swatch-row">
                   <span class="swatch-key">HEX</span>
                   <span class="hex-pill">
-                    <span class="hex-pill-dot" style={`background: ${c.hex}; border: 1px solid ${(c.hex === '#FFFFFF' || c.hex === '#F9FAFB') ? '#E5E7EB' : c.hex};`}></span>
+                    <span class="hex-pill-dot" style={`background: ${c.hex}; border: 1px solid ${(c.hex === '#FFFFFF' || c.hex === '#F9FAFB' || c.hex === '#EDFEED') ? '#E5E7EB' : c.hex};`}></span>
                     <code class="hex-pill-code">{c.hex}</code>
                   </span>
                 </div>
@@ -62,23 +63,32 @@ const structural = [
     <div class="block">
       <h2 class="block-title">Structural Colours</h2>
       <p class="block-desc">
-        Neutral tones for backgrounds, surfaces, and dividers. These never carry brand meaning — they provide depth and structure.
+        Neutral and functional tones for backgrounds, surfaces, dividers, and notification states. These provide depth and structure rather than brand expression.
       </p>
       <div class="swatch-grid swatch-grid--supporting">
         {structural.map(c => (
           <div class="swatch-card" style="border-color: #E5E7EB;">
-            <div class="swatch-colour swatch-colour--bordered" style={`background: ${c.hex};`}></div>
+            <div class="swatch-colour swatch-colour--bordered" style={`background: ${c.hex};${c.border ? ` border: 1px solid ${c.border};` : ''}`}></div>
             <div class="swatch-info">
               <h3 class="swatch-name">{c.name}</h3>
               <div class="swatch-values">
                 <div class="swatch-row">
                   <span class="swatch-key">HEX</span>
                   <span class="hex-pill">
-                    <span class="hex-pill-dot" style={`background: ${c.hex}; border: 1px solid ${(c.hex === '#FFFFFF' || c.hex === '#F9FAFB') ? '#E5E7EB' : c.hex};`}></span>
+                    <span class="hex-pill-dot" style={`background: ${c.hex}; border: 1px solid ${(c.hex === '#FFFFFF' || c.hex === '#F9FAFB' || c.hex === '#EDFEED') ? '#E5E7EB' : c.hex};`}></span>
                     <code class="hex-pill-code">{c.hex}</code>
                   </span>
                 </div>
                 <div class="swatch-row"><span class="swatch-key">RGB</span><code class="swatch-val">{c.rgb}</code></div>
+                {c.border && (
+                  <div class="swatch-row">
+                    <span class="swatch-key">Border</span>
+                    <span class="hex-pill">
+                      <span class="hex-pill-dot" style={`background: ${c.border}; border: 1px solid ${c.border};`}></span>
+                      <code class="hex-pill-code">{c.border}</code>
+                    </span>
+                  </div>
+                )}
               </div>
               <p class="swatch-usage">{c.usage}</p>
             </div>
@@ -112,11 +122,13 @@ const structural = [
           ['Dividers',                 '#E5E7EB', '—'],
           ['Page background',          '#FFFFFF',  '—'],
           ['Subtle surface',           '#F9FAFB',  '—'],
+          ['Notification background',  '#EDFEED',  '—'],
+          ['Notification border',      '#0AAD0A',  '1px solid'],
         ].map(([ctx, colour, weight]) => (
           <div class="rule-row">
             <span class="rule-ctx">{ctx}</span>
             <span class="hex-pill">
-              <span class="hex-pill-dot" style={`background: ${colour}; border: 1px solid ${(colour === '#FFFFFF' || colour === '#F9FAFB') ? '#E5E7EB' : colour};`}></span>
+              <span class="hex-pill-dot" style={`background: ${colour}; border: 1px solid ${(colour === '#FFFFFF' || colour === '#F9FAFB' || colour === '#EDFEED') ? '#E5E7EB' : colour};`}></span>
               <code class="hex-pill-code">{colour}</code>
             </span>
             <span class="rule-weight">{weight}</span>
@@ -176,7 +188,7 @@ const structural = [
   }
   .swatch-grid--supporting {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 1rem;
   }
   .swatch-card {
@@ -218,7 +230,7 @@ const structural = [
     color: rgba(2,19,0,0.4);
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    min-width: 2rem;
+    min-width: 3.2rem;
   }
   .swatch-val {
     font-size: 0.8rem;
@@ -330,7 +342,8 @@ const structural = [
   }
 
   @media (max-width: 900px) {
-    .swatch-grid--named { grid-template-columns: repeat(2, 1fr); }
+    .swatch-grid--named,
+    .swatch-grid--supporting { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 700px) {
     .swatch-grid--named,
