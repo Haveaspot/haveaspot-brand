@@ -498,12 +498,11 @@ Everything above is for screens. Paper needs different colours, because toner ca
 
 | Colour | Hex | Use in print |
 |---|---|---|
-| Print Black | `#021300` | The logo's letters and the icon's square. Mixed from colour toners as well as black, so the logo prints together. |
+| Print Black | `#000000` | The logo's letters, the icon's square, all printed words and rules. Black toner only, so it stays crisp with no colour shadow. |
 | Print Green | `#66CC00` | The "a" in the logo and the icon. Asks for more than toner can give, so the printer prints its brightest lime. |
-| Text Black | `#000000` | All printed words and rules. Black toner only, so small type stays sharp. |
 
 - **Never print the screen logo.** Toner cannot reach Neon `#0FED27`, so it prints differently on every printer, and Lime `#0AAD0A` came out darker and flatter than wanted.
-- **Never print the logo in pure `#000000`.** On a test print the green "a" landed about 0.4mm low, because black and colour toner were slightly out of line.
+- **Never print the logo in Green Black `#021300`.** The printer builds it from colour toner as well as black; on a test print the colour landed about 0.4mm low and left a shadow under every letter. With Print Black, only the green "a" can sit a fraction off if the printer is out of line; its colour registration fixes that.
 - **Print logo files** (PDF, SVG, PNG) are in `public/downloads/`: `logo-print-light`, `logo-print-dark`, `logo-print-icon`.
 - **Letters** are printed from the CRM (Letters): plain A4 at 100%, 20mm side margins, logo 54mm wide, Poppins 10pt text, 8.5pt company details and footer, 7.5pt stop-letters line, 0.3mm rule under the header and 0.15mm above the footer, address window 50mm down and 20mm in within 90 × 35mm, folded in three for a DL window envelope. The CRM's `src/styles/letter.css` and `src/lib/letter-logo.ts` are the source of truth.
 - CMYK and Pantone values are not set yet. For a print shop, send the print logo PDFs and ask for a printed proof.
