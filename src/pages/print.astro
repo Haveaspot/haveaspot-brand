@@ -1,0 +1,262 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const printColours = [
+  {
+    name: 'Print Black',
+    hex: '#021300',
+    rgb: '2, 19, 0',
+    usage: 'The logo’s letters and the icon’s square. Our Green Black, which the printer mixes from its colour toners as well as black, so the whole logo prints together.',
+  },
+  {
+    name: 'Print Green',
+    hex: '#66CC00',
+    rgb: '102, 204, 0',
+    usage: 'The “a” in the logo and the icon. Asks for more colour than toner can give, so a colour laser prints its brightest lime.',
+  },
+  {
+    name: 'Text Black',
+    hex: '#000000',
+    rgb: '0, 0, 0',
+    usage: 'Every word on a printed page, and printed rules. Pure black prints from the black toner alone, so small type stays sharp.',
+  },
+];
+
+const screenOnly = [
+  ['Neon Green #0FED27', 'The logo’s green on screen. Toner cannot reach it, so what comes out varies from printer to printer. Use Print Green, which has been tested.'],
+  ['Lime #0AAD0A', 'The interface accent. Tried for the logo in print and it came out darker and flatter than we wanted. Use Print Green.'],
+  ['Pure black #000000 in the logo', 'The printer lays pure black from one toner and the green from others, and they rarely line up exactly: on a test print the “a” landed about 0.4mm low. Use Print Black for the logo.'],
+];
+
+const letterSpec = [
+  ['Paper', 'Plain white A4. No pre-printed letterhead: the CRM prints the letterhead with every letter.'],
+  ['Printing', 'At 100% (actual size), with the browser’s headers and footers turned off. Use Test print in the CRM to check before a real letter or a letter run.'],
+  ['Side margins', '20mm left and right.'],
+  ['Logo', 'Print logo, 54mm wide, top left.'],
+  ['Company details', 'Top right, Poppins 8.5pt, Text Black. Company name in SemiBold, the rest Light.'],
+  ['Rule under the header', '0.3mm, Text Black, 35.5mm from the top of the page.'],
+  ['Date, address and letter', 'Poppins Regular 10pt, Text Black.'],
+  ['Address window', 'Starts 50mm from the top and 20mm from the left, and fits within 90 × 35mm: at most seven lines.'],
+  ['Footer', 'Two columns, Poppins Light 8.5pt, Text Black, under a 0.15mm Text Black rule: the strapline (SemiBold) and website on the left, the company registration on the right. The words of the letter stop 30mm from the bottom.'],
+  ['Stop-letters line', 'Above the footer rule, Poppins 7.5pt. Every letter carries one.'],
+  ['Folding', 'In three, at 99mm and 198mm from the top, for a DL window envelope.'],
+];
+
+const checklist = [
+  'Print one test copy on the printer you will use, at 100%.',
+  'Check the green “a” sits level with the rest of the word. If it is high or low, run the printer’s print head (or colour registration) alignment and print again.',
+  'Check the green looks bright, not dull or dark. A dull green usually means an old print logo, or the screen logo used by mistake.',
+  'Fold it and check the address shows fully in the envelope window.',
+  'Look at it in daylight if you can: office lights make greens look duller than they are.',
+];
+---
+
+<BaseLayout title="Print" section="print" description="How the Haveaspot brand is printed: print colours, print logos and the letterhead.">
+  <div class="page-hero">
+    <span class="page-num">08 — Print</span>
+    <h1 class="page-title">Print</h1>
+    <p class="page-intro">
+      Screens glow; paper does not. A printer cannot reach our neon green, and it does not lay black and colour
+      exactly on top of each other. These are the colours, logo files and letter layout that print well, chosen
+      from test prints on a colour laser printer.
+    </p>
+  </div>
+
+  <div class="page-body">
+
+    <!-- Print colours -->
+    <div class="block">
+      <h2 class="block-title">Print Colours</h2>
+      <p class="block-desc">
+        Three colours cover everything we print. Give them to any design tool or document exactly as written; the printer does the rest.
+      </p>
+      <div class="pc-grid">
+        {printColours.map(c => (
+          <div class="pc-card">
+            <div class="pc-colour" style={`background:${c.hex}`}></div>
+            <div class="pc-info">
+              <h3 class="pc-name">{c.name}</h3>
+              <div class="pc-row"><span class="pc-key">HEX</span><code class="pc-val">{c.hex}</code></div>
+              <div class="pc-row"><span class="pc-key">RGB</span><code class="pc-val">{c.rgb}</code></div>
+              <p class="pc-usage">{c.usage}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <hr class="section-rule" />
+
+    <!-- Screen colours that do not print -->
+    <div class="block">
+      <h2 class="block-title">Screen Colours Not to Print</h2>
+      <p class="block-desc">These look right on screen and wrong on paper.</p>
+      <div class="spec-list">
+        {screenOnly.map(([k, v]) => (
+          <div class="spec-row">
+            <span class="spec-key">{k}</span>
+            <span class="spec-val">{v}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <hr class="section-rule" />
+
+    <!-- Print logos -->
+    <div class="block">
+      <h2 class="block-title">Print Logos</h2>
+      <p class="block-desc">
+        The same logo, in Print Black and Print Green. Use these for anything printed, and the screen logos for anything on a screen.
+        All are on the <a href="/downloads#print-logos" class="inline-link">Downloads</a> page as PDF (best for printers), SVG and PNG.
+      </p>
+      <div class="pl-grid">
+        <div class="pl-card">
+          <div class="pl-preview pl-preview--light"><img src="/downloads/logo-print-light.svg" alt="Print logo for white paper" /></div>
+          <div class="pl-info"><span class="pl-name">Print logo, light</span><span class="pl-note">For white or light paper. Letters, leaflets, posters, business cards.</span></div>
+        </div>
+        <div class="pl-card">
+          <div class="pl-preview pl-preview--dark"><img src="/downloads/logo-print-dark.svg" alt="Print logo for dark backgrounds" /></div>
+          <div class="pl-info"><span class="pl-name">Print logo, dark</span><span class="pl-note">White letters for printing on a dark background or dark card.</span></div>
+        </div>
+        <div class="pl-card">
+          <div class="pl-preview pl-preview--light"><img src="/downloads/logo-print-icon.svg" alt="Print icon" class="pl-icon" /></div>
+          <div class="pl-info"><span class="pl-name">Print icon</span><span class="pl-note">The mark alone, for stickers, stamps and small spaces.</span></div>
+        </div>
+      </div>
+      <p class="block-note">
+        Printing in one colour only (a stamp, embossing, a one-colour job)? Use the Mono Dark or Mono White logo from Downloads.
+      </p>
+    </div>
+
+    <hr class="section-rule" />
+
+    <!-- Letterhead -->
+    <div class="block">
+      <h2 class="block-title">Letters</h2>
+      <p class="block-desc">
+        Letters are written and printed from the CRM, which lays out every letter like this. Follow the same layout for any letter written elsewhere.
+      </p>
+      <div class="spec-list">
+        {letterSpec.map(([k, v]) => (
+          <div class="spec-row">
+            <span class="spec-key">{k}</span>
+            <span class="spec-val">{v}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <hr class="section-rule" />
+
+    <!-- Checklist -->
+    <div class="block">
+      <h2 class="block-title">Before You Print a Batch</h2>
+      <p class="block-desc">Every printer is a little different. A test copy first saves a box of wasted paper.</p>
+      <ol class="check-list">
+        {checklist.map(item => <li>{item}</li>)}
+      </ol>
+    </div>
+
+    <hr class="section-rule" />
+
+    <!-- Professional print -->
+    <div class="block">
+      <h2 class="block-title">Using a Print Shop</h2>
+      <p class="block-desc">
+        These colours were chosen on an office colour laser. A print shop's press can differ, and we have not yet set CMYK or Pantone values.
+        Send the print logo PDFs, name the colours as above, and ask for a printed proof before the full run.
+      </p>
+    </div>
+
+  </div>
+</BaseLayout>
+
+<style>
+  .pc-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+  .pc-card {
+    border: 2px solid #021300;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .pc-colour { height: 110px; }
+  .pc-info { padding: 1.1rem 1.25rem 1.25rem; }
+  .pc-name { font-size: 1rem; font-weight: 700; color: #021300; margin: 0 0 0.6rem; }
+  .pc-row { display: flex; gap: 0.75rem; align-items: baseline; font-size: 0.8rem; margin-bottom: 0.25rem; }
+  .pc-key { width: 2.5rem; font-weight: 600; color: #021300; }
+  .pc-val { font-family: 'Courier New', monospace; color: #021300; }
+  .pc-usage { margin: 0.75rem 0 0; font-size: 0.85rem; font-weight: 300; color: #021300; line-height: 1.6; }
+
+  .spec-list {
+    border: 1px solid #E5E7EB;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .spec-row {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 1rem;
+    padding: 0.9rem 1.25rem;
+    border-bottom: 1px solid #E5E7EB;
+    font-size: 0.875rem;
+    align-items: start;
+  }
+  .spec-row:last-child { border-bottom: none; }
+  .spec-key { font-weight: 600; color: #021300; }
+  .spec-val { font-weight: 300; color: #021300; line-height: 1.6; }
+
+  .pl-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+  .pl-card {
+    border: 1px solid #E5E7EB;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .pl-preview {
+    height: 130px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+  }
+  .pl-preview--light { background: #FFFFFF; border-bottom: 1px solid #E5E7EB; }
+  .pl-preview--dark { background: #021300; }
+  .pl-preview img { max-width: 100%; max-height: 100%; display: block; }
+  .pl-preview img.pl-icon { height: 72px; width: 72px; }
+  .pl-info { display: flex; flex-direction: column; gap: 0.25rem; padding: 1rem 1.25rem 1.25rem; }
+  .pl-name { font-size: 0.9rem; font-weight: 600; color: #021300; }
+  .pl-note { font-size: 0.8rem; font-weight: 300; color: #021300; line-height: 1.55; }
+
+  .block-note {
+    margin: 1rem 0 0;
+    font-size: 0.85rem;
+    font-weight: 300;
+    color: #021300;
+  }
+  .inline-link { color: #021300; font-weight: 500; text-decoration: underline; }
+  .inline-link:hover { color: #0AAD0A; }
+
+  .check-list {
+    margin: 0;
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: #021300;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 900px) {
+    .pc-grid, .pl-grid { grid-template-columns: 1fr; }
+    .spec-row { grid-template-columns: 1fr; gap: 0.25rem; }
+  }
+</style>

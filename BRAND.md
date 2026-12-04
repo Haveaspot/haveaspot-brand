@@ -489,3 +489,21 @@ input:focus:not(:focus-visible) {
 | Use CSS variables from the tokens block | Hardcode hex values in component styles |
 | Use `#E5E7EB` for dividers and non-featured borders | Use brand dark `#021300` for all borders — reserve it for featured/card borders |
 | Use `#EDFEED` with a 1px `#0AAD0A` border for notifications | Use `#EDFEED` as a general surface or `#0AAD0A` as a notification fill |
+
+---
+
+## 14. Print
+
+Everything above is for screens. Paper needs different colours, because toner cannot reach the neon green and printers do not lay black and colour toner exactly on top of each other. Chosen from test prints on a colour laser printer, December 2026. Full guide: brand.haveaspot.com/print.
+
+| Colour | Hex | Use in print |
+|---|---|---|
+| Print Black | `#021300` | The logo's letters and the icon's square. Mixed from colour toners as well as black, so the logo prints together. |
+| Print Green | `#66CC00` | The "a" in the logo and the icon. Asks for more than toner can give, so the printer prints its brightest lime. |
+| Text Black | `#000000` | All printed words and rules. Black toner only, so small type stays sharp. |
+
+- **Never print the screen logo.** Toner cannot reach Neon `#0FED27`, so it prints differently on every printer, and Lime `#0AAD0A` came out darker and flatter than wanted.
+- **Never print the logo in pure `#000000`.** On a test print the green "a" landed about 0.4mm low, because black and colour toner were slightly out of line.
+- **Print logo files** (PDF, SVG, PNG) are in `public/downloads/`: `logo-print-light`, `logo-print-dark`, `logo-print-icon`.
+- **Letters** are printed from the CRM (Letters): plain A4 at 100%, 20mm side margins, logo 54mm wide, Poppins 10pt text, 8.5pt company details and footer, 7.5pt stop-letters line, 0.3mm rule under the header and 0.15mm above the footer, address window 50mm down and 20mm in within 90 × 35mm, folded in three for a DL window envelope. The CRM's `src/styles/letter.css` and `src/lib/letter-logo.ts` are the source of truth.
+- CMYK and Pantone values are not set yet. For a print shop, send the print logo PDFs and ask for a printed proof.

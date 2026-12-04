@@ -31,7 +31,7 @@ const logoAssets = [
   },
   {
     name: 'Logo — Mono White',
-    note: 'Single-colour white for print and embossing',
+    note: 'Single-colour white, for screens and one-colour print or embossing',
     preview: { src: '/downloads/logo-mono-white.svg', bg: '#021300', border: false },
     files: [
       { label: 'SVG', href: '/downloads/logo-mono-white.svg', ready: true },
@@ -40,11 +40,44 @@ const logoAssets = [
   },
   {
     name: 'Logo — Mono Dark',
-    note: 'Single-colour dark for print and embossing',
+    note: 'Single-colour dark, for screens and one-colour print or embossing',
     preview: { src: '/downloads/logo-mono-dark.svg', bg: '#F9FAFB', border: true },
     files: [
       { label: 'SVG', href: '/downloads/logo-mono-dark.svg', ready: true },
       { label: 'PNG', href: '/downloads/logo-mono-dark.png', ready: true },
+    ],
+  },
+];
+
+const printAssets = [
+  {
+    name: 'Print Logo — Light',
+    note: 'For white and light paper: Print Black letters, Print Green “a”',
+    preview: { src: '/downloads/logo-print-light.svg', bg: '#FFFFFF', border: true },
+    files: [
+      { label: 'PDF', href: '/downloads/logo-print-light.pdf', ready: true },
+      { label: 'SVG', href: '/downloads/logo-print-light.svg', ready: true },
+      { label: 'PNG', href: '/downloads/logo-print-light.png', ready: true },
+    ],
+  },
+  {
+    name: 'Print Logo — Dark',
+    note: 'White letters, Print Green “a”, for printing on dark backgrounds',
+    preview: { src: '/downloads/logo-print-dark.svg', bg: '#021300', border: false },
+    files: [
+      { label: 'PDF', href: '/downloads/logo-print-dark.pdf', ready: true },
+      { label: 'SVG', href: '/downloads/logo-print-dark.svg', ready: true },
+      { label: 'PNG', href: '/downloads/logo-print-dark.png', ready: true },
+    ],
+  },
+  {
+    name: 'Print Icon',
+    note: 'The mark alone in print colours, for stickers, stamps and small spaces',
+    preview: { src: '/downloads/logo-print-icon.svg', bg: '#FFFFFF', border: true, circle: true },
+    files: [
+      { label: 'PDF', href: '/downloads/logo-print-icon.pdf', ready: true },
+      { label: 'SVG', href: '/downloads/logo-print-icon.svg', ready: true },
+      { label: 'PNG', href: '/downloads/logo-print-icon.png', ready: true },
     ],
   },
 ];
@@ -86,7 +119,7 @@ const typographyAssets = [
 
 <BaseLayout title="Downloads" section="downloads">
   <div class="page-hero">
-    <span class="page-num">08 — Downloads</span>
+    <span class="page-num">09 — Downloads</span>
     <h1 class="page-title">Downloads</h1>
     <p class="page-intro">
       Brand assets ready to use. Logo files should always be taken from here — never recreated or altered independently.
@@ -98,7 +131,7 @@ const typographyAssets = [
     <!-- Logo Files -->
     <div class="block">
       <h2 class="block-title">Logo Files</h2>
-      <p class="block-desc">Master logo files in all approved formats. Always use these — never recreate the logo in type.</p>
+      <p class="block-desc">Master logo files for screens: websites, apps, email and social. Always use these — never recreate the logo in type. For anything printed, use the print logos below.</p>
       <div class="asset-list">
         {logoAssets.map(asset => (
           <div class="asset-row">
@@ -122,6 +155,38 @@ const typographyAssets = [
                   : <span class="dl-btn dl-btn--pending" title={`Add ${f.href.split('/').pop()} to public/downloads/`}>
                       {f.label}
                     </span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <hr class="section-rule" />
+
+    <!-- Print Logo Files -->
+    <div class="block" id="print-logos">
+      <h2 class="block-title">Print Logo Files</h2>
+      <p class="block-desc">The logo in print colours, for anything on paper. The PDF is best for printers and print shops. See <a href="/print" class="inline-link">Print</a> for the print colours and how to check a test print.</p>
+      <div class="asset-list">
+        {printAssets.map(asset => (
+          <div class="asset-row">
+            <div class="asset-info">
+              <span class="asset-name">{asset.name}</span>
+              <span class="asset-note">{asset.note}</span>
+            </div>
+            <div
+              class={`logo-pill${asset.preview.circle ? ' logo-pill--circle' : ''}`}
+              style={`background:${asset.preview.bg};${asset.preview.border ? ' border:1px solid #E5E7EB;' : ''}`}
+            >
+              <img src={asset.preview.src} alt={asset.name} class="logo-pill-img" />
+            </div>
+            <div class="asset-actions">
+              {asset.files.map(f => (
+                <a href={f.href} download class="dl-btn dl-btn--ready">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  {f.label}
+                </a>
               ))}
             </div>
           </div>
@@ -419,6 +484,9 @@ const typographyAssets = [
   .policy-row:last-child { border-bottom: none; }
   .policy-key { font-weight: 600; color: #021300; }
   .policy-val { font-weight: 300; color: #021300; line-height: 1.6; }
+
+  .inline-link { color: #021300; font-weight: 500; text-decoration: underline; }
+  .inline-link:hover { color: #0AAD0A; }
 
   .gh-link {
     display: inline-flex;
